@@ -1,0 +1,13 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.example'
+version = '1.0'
+
+task copyWeb(type: Copy) {
+    from 'src/main/resources/static'
+    into "$buildDir/web"
+}
+
+build.dependsOn copyWeb
